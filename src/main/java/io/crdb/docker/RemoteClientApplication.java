@@ -235,7 +235,9 @@ public class RemoteClientApplication implements ApplicationRunner {
 
         builder.inheritIO();
 
-        String command = builder.command().toString();
+        // only "cockroach <subcommand>": the --execute arguments can carry DATABASE_PASSWORD
+        // or COCKROACH_LICENSE_KEY, and this string is logged and put in the exception
+        String command = String.join(" ", builder.command().subList(0, 2));
 
         log.debug("starting command... {}", command);
 
