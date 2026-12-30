@@ -1,5 +1,8 @@
 # CockroachDB Remote Client
 
+> [!NOTE]
+> This repository is archived and no longer maintained. The code and the last published Docker images remain available as-is.
+
 [![CI Build and Test](https://github.com/timveil-cockroach/cockroachdb-remote-client/actions/workflows/ci.yml/badge.svg)](https://github.com/timveil-cockroach/cockroachdb-remote-client/actions/workflows/ci.yml)
 [![Release Docker Image](https://github.com/timveil-cockroach/cockroachdb-remote-client/actions/workflows/release.yml/badge.svg)](https://github.com/timveil-cockroach/cockroachdb-remote-client/actions/workflows/release.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/timveil/cockroachdb-remote-client)](https://hub.docker.com/repository/docker/timveil/cockroachdb-remote-client)
@@ -338,11 +341,15 @@ docker run --rm \
 
 ### Architecture
 - **Language**: Java 21
-- **Framework**: Spring Boot 3.5.4
+- **Framework**: Spring Boot 4.2
 - **Build Tool**: Maven
-- **Base Image**: cockroachdb/cockroach (for CockroachDB binary)
+- **Base Image**: eclipse-temurin:25-jdk, with the `cockroach` binary copied from `cockroachdb/cockroach:latest`
 - **Runtime**: ApplicationRunner pattern for one-time execution
 
 ---
 
 For more information about CockroachDB client connections, see the [official documentation](https://www.cockroachlabs.com/docs/stable/use-the-built-in-sql-client.html#client-connection).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).

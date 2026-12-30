@@ -150,10 +150,10 @@ public class RemoteClientApplication implements ApplicationRunner {
 
         log.info("{} is [{}]", DATABASE_NAME, databaseName);
         log.info("{} is [{}]", DATABASE_USER, databaseUser);
-        log.info("{} is [{}]", DATABASE_PASSWORD, databasePassword);
+        log.info("{} is [{}]", DATABASE_PASSWORD, mask(databasePassword));
 
         log.info("{} is [{}]", COCKROACH_ORG, licenseOrg);
-        log.info("{} is [{}]", COCKROACH_LICENSE_KEY, licenseKey);
+        log.info("{} is [{}]", COCKROACH_LICENSE_KEY, mask(licenseKey));
         log.info("{} is [{}]", COCKROACH_INIT, initCluster);
 
         if (initCluster) {
@@ -213,6 +213,10 @@ public class RemoteClientApplication implements ApplicationRunner {
             handleProcess(builder);
         }
 
+    }
+
+    private static String mask(String secret) {
+        return StringUtils.hasText(secret) ? "********" : null;
     }
 
     /**
